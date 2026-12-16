@@ -277,6 +277,41 @@ final class PushRegistrationTests: XCTestCase {
                        "HermesKeychainAccessGroup must name the group the extension shares")
     }
 
+    func testCustomBundleIdentifierRequiresSelfHostedRelay() async throws {
+        let customIdentity = PushBuildIdentity(bundleID: "com.example.hermex.custom", environment: .sandbox)
+        let store = InMemoryPushPairingStore()
+        let relaySpy = RecordingPushRelay()
+        let remote = RecordingRemoteNotifications()
+        let registrar = PushRegistrar(
+            store: store,
+            relay: relaySpy,
+            remoteNotifications: remote,
+            authorization: StubNotificationAuthorization(),
+            identity: customIdentity
+        )
+        remote.onRegister = {
+            Task { @MainActor in registrar.didRegisterForRemoteNotifications(deviceToken: Data(hex: "0a1b")) }
+        }
+
+        let defaultPairing = PushPairing(
+            relayURL: HermexPushPlugin.defaultRelayURL,
+            installKey: installA,
+            previewKey: "preview"
+        )
+        await XCTAssertThrowsErrorAsync(
+            try await registrar.enable(defaultPairing, for: serverA),
+            PushRegistrarError.unsupportedBuild
+        )
+
+        let selfHostedPairing = PushPairing(
+            relayURL: relay,
+            installKey: installA,
+            previewKey: "preview"
+        )
+        try await registrar.enable(selfHostedPairing, for: serverA)
+        XCTAssertEqual(relaySpy.registrations.first?.bundleID, "com.example.hermex.custom")
+    }
+
     func testEnableRegistersAtTheRelayAndStoresTheToken() async throws {
         let harness = Harness()
         harness.deliverTokenOnRegister("0A1b")

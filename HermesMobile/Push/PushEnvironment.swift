@@ -25,8 +25,16 @@ enum PushBundleIdentifier {
     ]
 
     static func current(bundle: Bundle = .main) -> String? {
-        guard let identifier = bundle.bundleIdentifier, supported.contains(identifier) else { return nil }
+        guard let identifier = bundle.bundleIdentifier?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !identifier.isEmpty else { return nil }
         return identifier
+    }
+
+    static func isSupported(_ identifier: String, for relayURL: URL) -> Bool {
+        if relayURL == HermexPushPlugin.defaultRelayURL {
+            return supported.contains(identifier)
+        }
+        return !identifier.isEmpty
     }
 }
 
@@ -44,5 +52,9 @@ struct PushBuildIdentity: Equatable, Sendable {
     init(bundleID: String, environment: PushEnvironment) {
         self.bundleID = bundleID
         self.environment = environment
+    }
+
+    func supports(relayURL: URL) -> Bool {
+        PushBundleIdentifier.isSupported(bundleID, for: relayURL)
     }
 }

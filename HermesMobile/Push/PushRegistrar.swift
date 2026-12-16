@@ -88,7 +88,7 @@ enum PushRegistrarError: Error, Equatable {
     }
 
     func enable(_ pairing: PushPairing, for server: URL) async throws {
-        guard let identity else { throw PushRegistrarError.unsupportedBuild }
+        guard let identity, identity.supports(relayURL: pairing.relayURL) else { throw PushRegistrarError.unsupportedBuild }
         guard pairing.hasWellFormedInstallKey else { throw PushRegistrarError.malformedPairing }
         guard await authorization.requestAuthorization() else { throw PushRegistrarError.permissionDenied }
 
@@ -192,7 +192,7 @@ enum PushRegistrarError: Error, Equatable {
 
     func updatePreferences(_ preferences: PushPreferences, for server: URL, expectedPairing: PushPairing) async throws {
         try await enqueueRegistrationWork { [self] in
-            guard let identity else { throw PushRegistrarError.unsupportedBuild }
+            guard let identity, identity.supports(relayURL: expectedPairing.relayURL) else { throw PushRegistrarError.unsupportedBuild }
             guard let original = try store.pairing(for: server),
                   sameInstall(original, expectedPairing), let token = original.registeredToken
             else { throw PushRegistrarError.pairingChanged }
@@ -277,7 +277,8 @@ enum PushRegistrarError: Error, Equatable {
     private func reregisterAllPairings(token: String) async {
         guard let identity, let pairings = try? store.allPairings() else { return }
         for server in pairings.keys {
-            guard let pairing = try? store.pairing(for: server) else { continue }
+            guard let pairing = try? store.pairing(for: server),
+                  identity.supports(relayURL: pairing.relayURL) else { continue }
             do {
                 try await relay.registerDevice(token: token, identity: identity, pairing: pairing)
                 guard isStillPaired(pairing, for: server) else {
