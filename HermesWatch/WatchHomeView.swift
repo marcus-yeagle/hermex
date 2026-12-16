@@ -14,15 +14,17 @@ struct WatchHomeView: View {
             List {
                 statusBannerSection
 
-                Section {
-                    Button {
-                        path.append(.record(.newChat(profile: client.defaultProfile)))
-                    } label: {
-                        Label("Voice Note", systemImage: "mic.fill")
-                            .font(.headline)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                if client.snapshot.serverState == .ready {
+                    Section {
+                        Button {
+                            path.append(.record(.newChat(profile: client.defaultProfile)))
+                        } label: {
+                            Label("Voice Note", systemImage: "mic.fill")
+                                .font(.headline)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        .listRowPlatterColor(Color.accentColor.opacity(0.28))
                     }
-                    .listRowBackground(Color.accentColor.opacity(0.25))
                 }
 
                 if !client.snapshot.bots.isEmpty {

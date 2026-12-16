@@ -13,9 +13,7 @@ struct HermesWatchApp: App {
                     client.activate()
                 }
                 .onOpenURL { url in
-                    guard WatchRelayProtocol.isRecordDeepLink(url) else { return }
-                    client.clearActiveTurn()
-                    path = [.record(.newChat(profile: client.defaultProfile))]
+                    handleOpenURL(url)
                 }
                 .onChange(of: scenePhase) { _, phase in
                     if phase == .active {
@@ -25,5 +23,11 @@ struct HermesWatchApp: App {
                     }
                 }
         }
+    }
+
+    private func handleOpenURL(_ url: URL) {
+        guard WatchRelayProtocol.isRecordDeepLink(url) else { return }
+        client.clearActiveTurn()
+        path = [.record(.newChat(profile: client.defaultProfile))]
     }
 }

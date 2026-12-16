@@ -23,15 +23,19 @@ import WatchConnectivity
 
     private var didActivateSession = false
     private var backgroundTasks: [String: UIBackgroundTaskIdentifier] = [:]
+    private var autoRefreshedServerKey: String?
+    private var autoRefreshTask: Task<Void, Never>?
 
     func start(authManager: AuthManager) {
         self.authManager = authManager
         activateSessionIfSupported()
-        _ = handler.syncServerContext()
+        let snapshot = handler.syncServerContext()
+        scheduleAutoRefreshIfNeeded(for: snapshot)
     }
 
     func syncAuthState() {
-        _ = handler.syncServerContext()
+        let snapshot = handler.syncServerContext()
+        scheduleAutoRefreshIfNeeded(for: snapshot)
     }
 
     func publishBots(_ profiles: [BotProfile], server: URL) {
@@ -58,8 +62,25 @@ import WatchConnectivity
             return .notSignedIn
         }
         let serverKey = BotHistoryCache.Scope.key(server)
-        let title = BotWidgetPublisher.registryTitle(for: server) ?? String(localized: "Server")
+        let registryTitle = BotWidgetPublisher.registryTitle(for: server)
+        let title = (registryTitle == nil || registryTitle == String(localized: "Server")) ? "Hermex" : registryTitle!
         return .ready(server: server, serverKey: serverKey, serverTitle: title, connection: connection)
+    }
+
+    private func scheduleAutoRefreshIfNeeded(for snapshot: WatchRelaySnapshot) {
+        guard snapshot.serverState == .ready, let serverKey = snapshot.serverKey else {
+            autoRefreshTask?.cancel()
+            autoRefreshTask = nil
+            autoRefreshedServerKey = nil
+            return
+        }
+        guard snapshot.bots.isEmpty, autoRefreshedServerKey != serverKey else { return }
+        autoRefreshTask?.cancel()
+        autoRefreshedServerKey = serverKey
+        autoRefreshTask = Task { @MainActor [weak self] in
+            guard let self else { return }
+            _ = await self.handler.handle(.refreshSnapshot)
+        }
     }
 
     private func pushApplicationContext(_ snapshot: WatchRelaySnapshot) {
@@ -117,7 +138,9 @@ extension WatchRelayManager: WCSessionDelegate {
         guard activationState == .activated else { return }
         Task { @MainActor [weak self] in
             guard let self else { return }
-            self.pushApplicationContext(self.handler.syncServerContext())
+            let snapshot = self.handler.syncServerContext()
+            self.pushApplicationContext(snapshot)
+            self.scheduleAutoRefreshIfNeeded(for: snapshot)
         }
     }
 

@@ -35,35 +35,51 @@ struct WatchRecordView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 12) {
-                targetChip
+        ScrollViewReader { proxy in
+            ScrollView {
+                VStack(spacing: 8) {
+                    targetChip
 
-                if recorder.isPermissionDenied {
-                    micDeniedCard
-                } else if hasBlockingIssue {
-                    blockedIssueCard
-                } else {
-                    holdButtonSection
-                }
+                    if recorder.isPermissionDenied {
+                        micDeniedCard
+                    } else if hasBlockingIssue {
+                        blockedIssueCard
+                    } else {
+                        holdButtonSection
+                    }
 
-                if let notice = recorder.notice {
-                    Text(notice)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
-                }
+                    if let notice = recorder.notice {
+                        Text(notice)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                    }
 
-                if let error = client.turnError {
-                    turnErrorCard(error)
-                }
+                    if let error = client.turnError {
+                        turnErrorCard(error)
+                            .id("watch-turn-result")
+                    }
 
-                if let turn = client.activeTurn {
-                    turnCard(turn)
+                    if let turn = client.activeTurn {
+                        turnCard(turn)
+                            .id("watch-turn-result")
+                    }
                 }
+                .padding(.horizontal, 6)
+                .padding(.bottom, 12)
             }
-            .padding(.horizontal, 6)
-            .padding(.bottom, 12)
+            .onChange(of: client.activeTurn?.phase) { _, phase in
+                guard phase != nil else { return }
+                scrollToResult(proxy)
+            }
+            .onChange(of: client.activeTurn?.replyText) { _, reply in
+                guard reply != nil else { return }
+                scrollToResult(proxy)
+            }
+            .onChange(of: client.turnError) { _, error in
+                guard error != nil else { return }
+                scrollToResult(proxy)
+            }
         }
         .navigationTitle("Voice Note")
         .sheet(isPresented: $isShowingTargetPicker) {
@@ -176,25 +192,25 @@ struct WatchRecordView: View {
 
     private var holdButtonSection: some View {
         let isBusy = client.activeTurn.map { !$0.phase.isTerminal } == true
-        return VStack(spacing: 8) {
+        return VStack(spacing: 6) {
             ZStack {
                 Circle()
                     .stroke(Color.secondary.opacity(0.25), lineWidth: 5)
-                    .frame(width: 96, height: 96)
+                    .frame(width: 82, height: 82)
                 if recorder.isRecording {
                     Circle()
                         .trim(from: 0, to: recorder.progress)
                         .stroke(Color.red, style: StrokeStyle(lineWidth: 5, lineCap: .round))
                         .rotationEffect(.degrees(-90))
-                        .frame(width: 96, height: 96)
+                        .frame(width: 82, height: 82)
                 }
                 Circle()
                     .fill(recorder.isRecording ? Color.red : Color.accentColor)
-                    .frame(width: 82, height: 82)
+                    .frame(width: 70, height: 70)
                     .scaleEffect(recorder.isRecording && !reduceMotion ? 1.06 : 1.0)
                     .animation(reduceMotion ? nil : .easeInOut(duration: 0.15), value: recorder.isRecording)
                 Image(systemName: recorder.isRecording ? "waveform" : "mic.fill")
-                    .font(.title2.weight(.semibold))
+                    .font(.title3.weight(.semibold))
                     .foregroundStyle(.white)
             }
             .contentShape(Circle())
@@ -231,15 +247,18 @@ struct WatchRecordView: View {
                     .foregroundStyle(.secondary)
             }
         }
-        .padding(.vertical, 4)
     }
 
     private func turnCard(_ turn: WatchTurnStatus) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                if !turn.phase.isTerminal {
+                if turn.phase == .waitingForInput {
+                    Image(systemName: "hand.raised.fill")
+                        .foregroundStyle(.orange)
+                } else if !turn.phase.isTerminal {
                     ProgressView()
                         .controlSize(.mini)
+                        .fixedSize()
                 } else {
                     Image(systemName: turn.phase == .completed ? "checkmark.circle.fill" : "exclamationmark.circle.fill")
                         .foregroundStyle(turn.phase == .completed ? .green : .orange)
@@ -288,6 +307,16 @@ struct WatchRecordView: View {
             title: error.code == .emptyTranscript ? "No Speech Heard" : "Server Error",
             verbatimMessage: error.message
         )
+    }
+
+    private func scrollToResult(_ proxy: ScrollViewProxy) {
+        if reduceMotion {
+            proxy.scrollTo("watch-turn-result", anchor: .top)
+        } else {
+            withAnimation(.easeInOut(duration: 0.25)) {
+                proxy.scrollTo("watch-turn-result", anchor: .top)
+            }
+        }
     }
 
     private func send(_ clip: WatchVoiceRecorder.RecordedClip) {

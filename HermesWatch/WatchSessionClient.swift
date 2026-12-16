@@ -17,6 +17,7 @@ final class WatchSessionClient: NSObject {
     private(set) var activationState: WCSessionActivationState = .notActivated
     private(set) var isCompanionAppInstalled = true
     private(set) var isPhoneReachable = false
+    private(set) var didFailPhoneReachability = false
     private(set) var snapshot = WatchRelaySnapshot()
     private(set) var isRefreshingSnapshot = false
     private(set) var snapshotError: String?
@@ -35,7 +36,7 @@ final class WatchSessionClient: NSObject {
     }
 
     var statusIssue: StatusIssue {
-        if activationState == .activated && !isPhoneReachable {
+        if (activationState == .activated && !isPhoneReachable) || didFailPhoneReachability {
             return .phoneUnreachable
         }
         switch snapshot.serverState {
@@ -52,7 +53,7 @@ final class WatchSessionClient: NSObject {
     }
 
     var canSendToPhone: Bool {
-        activationState == .activated && isPhoneReachable && snapshot.serverState == .ready
+        activationState == .activated && isPhoneReachable && !didFailPhoneReachability && snapshot.serverState == .ready
     }
 
     func activate() {
@@ -94,7 +95,8 @@ final class WatchSessionClient: NSObject {
         snapshotError = nil
         defer { isRefreshingSnapshot = false }
         do {
-            let response = try await sendRequest(.refreshSnapshot)
+            let response = try await sendRequest(.refreshSnapshot, timeoutSeconds: 8)
+            didFailPhoneReachability = false
             switch response {
             case .snapshot(let fresh):
                 snapshot = fresh
@@ -105,7 +107,7 @@ final class WatchSessionClient: NSObject {
                 break
             }
         } catch {
-            snapshotError = String(localized: "Couldn’t reach iPhone. Keep Hermex open nearby and try again.")
+            didFailPhoneReachability = true
         }
     }
 
@@ -315,25 +317,36 @@ final class WatchSessionClient: NSObject {
         }
     }
 
-    private func sendRequest(_ request: WatchRelayRequest) async throws -> WatchRelayResponse {
+    private func sendRequest(_ request: WatchRelayRequest, timeoutSeconds: TimeInterval = 12) async throws -> WatchRelayResponse {
         let payload = try WatchRelayCodec.encodeDictionary(request, key: WatchRelayProtocol.requestPayloadKey)
         return try await withCheckedThrowingContinuation { continuation in
+            let gate = WatchContinuationGate(continuation)
+            let timer = DispatchSource.makeTimerSource(queue: .global(qos: .userInitiated))
+            timer.schedule(deadline: .now() + timeoutSeconds)
+            timer.setEventHandler {
+                timer.cancel()
+                gate.resume(throwing: URLError(.timedOut))
+            }
+            timer.resume()
+
             WCSession.default.sendMessage(payload, replyHandler: { reply in
+                timer.cancel()
                 do {
                     guard let decoded = try WatchRelayCodec.decodeDictionary(
                         WatchRelayResponse.self,
                         from: reply,
                         key: WatchRelayProtocol.responsePayloadKey
                     ) else {
-                        continuation.resume(throwing: CocoaError(.coderReadCorrupt))
+                        gate.resume(throwing: CocoaError(.coderReadCorrupt))
                         return
                     }
-                    continuation.resume(returning: decoded)
+                    gate.resume(returning: decoded)
                 } catch {
-                    continuation.resume(throwing: error)
+                    gate.resume(throwing: error)
                 }
             }, errorHandler: { error in
-                continuation.resume(throwing: error)
+                timer.cancel()
+                gate.resume(throwing: error)
             })
         }
     }
@@ -351,6 +364,7 @@ final class WatchSessionClient: NSObject {
             key: WatchRelayProtocol.applicationContextKey
         ) else { return }
         snapshot = decoded
+        didFailPhoneReachability = false
         if decoded.serverState != .ready {
             snapshotError = nil
         }
@@ -382,6 +396,7 @@ extension WatchSessionClient: WCSessionDelegate {
             guard let self else { return }
             self.syncSessionState(session)
             if session.isReachable {
+                self.didFailPhoneReachability = false
                 await self.refreshSnapshot()
             }
         }
@@ -425,5 +440,30 @@ extension WatchSessionClient: WCSessionDelegate {
                 WKInterfaceDevice.current().play(.failure)
             }
         }
+    }
+}
+
+private final class WatchContinuationGate<Value: Sendable>: @unchecked Sendable {
+    private let lock = NSLock()
+    private var continuation: CheckedContinuation<Value, Error>?
+
+    init(_ continuation: CheckedContinuation<Value, Error>) {
+        self.continuation = continuation
+    }
+
+    func resume(returning value: Value) {
+        lock.lock()
+        let next = continuation
+        continuation = nil
+        lock.unlock()
+        next?.resume(returning: value)
+    }
+
+    func resume(throwing error: Error) {
+        lock.lock()
+        let next = continuation
+        continuation = nil
+        lock.unlock()
+        next?.resume(throwing: error)
     }
 }

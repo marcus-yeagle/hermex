@@ -15,6 +15,12 @@ struct WatchChatDetailView: View {
         return initialTitle
     }
 
+    private var assistantLabel: String {
+        let profile = payload?.profile ?? target.profile
+        return client.snapshot.bots.first(where: { $0.id == profile })?.name
+            ?? (profile == "default" ? "Hermes" : profile)
+    }
+
     private var replyTarget: WatchChatTarget {
         if let sessionKey = payload?.sessionKey, !sessionKey.isEmpty {
             return .session(profile: payload?.profile ?? target.profile, sessionKey: sessionKey)
@@ -60,6 +66,7 @@ struct WatchChatDetailView: View {
                                 HStack(spacing: 6) {
                                     ProgressView()
                                         .controlSize(.mini)
+                                        .fixedSize()
                                     Text("Thinking…")
                                         .font(.caption)
                                         .foregroundStyle(.secondary)
@@ -107,7 +114,7 @@ struct WatchChatDetailView: View {
     private func messageRow(_ message: WatchMessageItem) -> some View {
         let isUser = message.role == .user
         return VStack(alignment: isUser ? .trailing : .leading, spacing: 2) {
-            Text(isUser ? String(localized: "You") : displayTitle)
+            Text(isUser ? String(localized: "You") : assistantLabel)
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(isUser ? Color.secondary : Color.accentColor)
             Text(message.text)
