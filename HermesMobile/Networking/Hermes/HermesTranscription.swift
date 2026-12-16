@@ -8,13 +8,21 @@ enum HermesTranscription {
         let (saved, server, profile) = (chat.connection, chat.server, chat.target.profile)
         let connections = connections ?? .shared
         return { audio, _ in
-            let http = connections.connection(for: saved, server: server)
-            let upload = try await Self.request(audio, profile: profile, base: http.connection.address)
-            return try Self.response(try await http.reply(upload, deadline: .provisioning))
+            try await Self.transcribe(audio: audio, mimeType: Self.mimeType, profile: profile,
+                                      saved: saved, server: server, connections: connections)
         }
     }
 
-    private static func request(_ audio: Data, profile: String, base: URL) async throws -> URLRequest {
+    @MainActor static func transcribe(audio: Data, mimeType: String = HermesTranscription.mimeType,
+                                      profile: String, saved: BotConnection, server: URL,
+                                      connections: HermesConnections? = nil) async throws -> TranscribeResponse {
+        let http = (connections ?? .shared).connection(for: saved, server: server)
+        let resolvedMime = mimeType.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? Self.mimeType : mimeType
+        let upload = try await Self.request(audio, profile: profile, mimeType: resolvedMime, base: http.connection.address)
+        return try Self.response(try await http.reply(upload, deadline: .provisioning))
+    }
+
+    private static func request(_ audio: Data, profile: String, mimeType: String, base: URL) async throws -> URLRequest {
         try HermesREST.transcribe(profile: profile, dataURL: "data:\(mimeType);base64," + audio.base64EncodedString(),
                                   mimeType: mimeType).request(base: base)
     }

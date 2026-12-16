@@ -749,6 +749,25 @@
 		D54C4191484B7E0927A7C9BD /* ScreenControl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28ED07BACC5D9828A7439134 /* ScreenControl.swift */; };
 		D5D7BC7A9A48E1E101C20E93 /* ScreenInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E2900E77AEE7D9DEBC0288D /* ScreenInput.swift */; };
 		79EEC8486030DA04A092D557 /* ScreenCanvas.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE62D4ED7F12CB894C054390 /* ScreenCanvas.swift */; };
+		F57500000000000000000001 /* WatchRelayContract.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57500000000000000000201 /* WatchRelayContract.swift */; };
+		F57500000000000000000002 /* WatchHermesTurnRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57500000000000000000202 /* WatchHermesTurnRunner.swift */; };
+		F57500000000000000000003 /* WatchRelayHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57500000000000000000203 /* WatchRelayHandler.swift */; };
+		F57500000000000000000004 /* WatchRelayManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57500000000000000000204 /* WatchRelayManager.swift */; };
+		F57500000000000000000005 /* WatchRelayContract.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57500000000000000000201 /* WatchRelayContract.swift */; };
+		F57500000000000000000006 /* HermesWatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57500000000000000000205 /* HermesWatchApp.swift */; };
+		F57500000000000000000007 /* WatchHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57500000000000000000206 /* WatchHomeView.swift */; };
+		F57500000000000000000008 /* WatchRecordView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57500000000000000000207 /* WatchRecordView.swift */; };
+		F57500000000000000000009 /* WatchChatDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57500000000000000000208 /* WatchChatDetailView.swift */; };
+		F5750000000000000000000A /* WatchVoiceRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57500000000000000000209 /* WatchVoiceRecorder.swift */; };
+		F5750000000000000000000B /* WatchSessionClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5750000000000000000020A /* WatchSessionClient.swift */; };
+		F5750000000000000000000C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F5750000000000000000020B /* Assets.xcassets */; };
+		F5750000000000000000000D /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 10CA110C0DE000000000B002 /* Localizable.xcstrings */; };
+		F5750000000000000000000E /* HermesWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = F57500000000000000000010 /* HermesWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F57500000000000000000101 /* WatchRelayContract.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57500000000000000000201 /* WatchRelayContract.swift */; };
+		F57500000000000000000102 /* HermesWatchWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5750000000000000000020D /* HermesWatchWidget.swift */; };
+		F57500000000000000000103 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 10CA110C0DE000000000B002 /* Localizable.xcstrings */; };
+		F57500000000000000000104 /* HermesWatchWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F57500000000000000000110 /* HermesWatchWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F57500000000000000000301 /* WatchRelayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F57500000000000000000302 /* WatchRelayTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -780,6 +799,20 @@
 			remoteGlobalIDString = 559000000000000000000040;
 			remoteInfo = HermesNotificationService;
 		};
+		F57500000000000000000030 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1A2B3C4D5E6F700000000070 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F57500000000000000000040;
+			remoteInfo = HermesWatch;
+		};
+		F57500000000000000000130 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1A2B3C4D5E6F700000000070 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F57500000000000000000140;
+			remoteInfo = HermesWatchWidget;
+		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
@@ -794,6 +827,28 @@
 				559000000000000000000004 /* HermesNotificationService.appex in Embed App Extensions */,
 			);
 			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F57500000000000000000023 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				F5750000000000000000000E /* HermesWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F57500000000000000000123 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F57500000000000000000104 /* HermesWatchWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
@@ -1535,6 +1590,23 @@
 		28ED07BACC5D9828A7439134 /* ScreenControl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Screen/ScreenControl.swift"; sourceTree = "<group>"; };
 		3E2900E77AEE7D9DEBC0288D /* ScreenInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Screen/ScreenInput.swift"; sourceTree = "<group>"; };
 		CE62D4ED7F12CB894C054390 /* ScreenCanvas.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Screen/ScreenCanvas.swift"; sourceTree = "<group>"; };
+		F57500000000000000000010 /* HermesWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HermesWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F57500000000000000000110 /* HermesWatchWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = HermesWatchWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		F57500000000000000000201 /* WatchRelayContract.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRelayContract.swift; sourceTree = "<group>"; };
+		F57500000000000000000202 /* WatchHermesTurnRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchHermesTurnRunner.swift; sourceTree = "<group>"; };
+		F57500000000000000000203 /* WatchRelayHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRelayHandler.swift; sourceTree = "<group>"; };
+		F57500000000000000000204 /* WatchRelayManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRelayManager.swift; sourceTree = "<group>"; };
+		F57500000000000000000205 /* HermesWatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HermesWatchApp.swift; sourceTree = "<group>"; };
+		F57500000000000000000206 /* WatchHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchHomeView.swift; sourceTree = "<group>"; };
+		F57500000000000000000207 /* WatchRecordView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRecordView.swift; sourceTree = "<group>"; };
+		F57500000000000000000208 /* WatchChatDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchChatDetailView.swift; sourceTree = "<group>"; };
+		F57500000000000000000209 /* WatchVoiceRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchVoiceRecorder.swift; sourceTree = "<group>"; };
+		F5750000000000000000020A /* WatchSessionClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSessionClient.swift; sourceTree = "<group>"; };
+		F5750000000000000000020B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F5750000000000000000020C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F5750000000000000000020D /* HermesWatchWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HermesWatchWidget.swift; sourceTree = "<group>"; };
+		F5750000000000000000020E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F57500000000000000000302 /* WatchRelayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRelayTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -1580,6 +1652,20 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F57500000000000000000061 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F57500000000000000000161 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -1604,6 +1690,8 @@
 				B5A100000000000000000051 /* HermesShareExtension */,
 				A04500000000000000000021 /* HermesLiveActivityWidget */,
 				559000000000000000000020 /* HermesNotificationService */,
+				F57500000000000000000021 /* HermesWatch */,
+				F57500000000000000000121 /* HermesWatchWidget */,
 				1A2B3C4D5E6F700000000032 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -1617,6 +1705,7 @@
 				1A2B3C4D5E6F700000000339 /* AppIntents */,
 				A04500000000000000000020 /* LiveActivities */,
 				D14090000000000000000010 /* Widgets */,
+				F57500000000000000000020 /* Watch */,
 				1A2B3C4D5E6F7000000000C0 /* Auth */,
 				1A2B3C4D5E6F7000000000C1 /* Networking */,
 				A4790000000000000000F000 /* Push */,
@@ -1636,6 +1725,8 @@
 				B5A100000000000000000017 /* HermesShareExtension.appex */,
 				A04500000000000000000017 /* HermesLiveActivityWidget.appex */,
 				559000000000000000000014 /* HermesNotificationService.appex */,
+				F57500000000000000000010 /* HermesWatch.app */,
+				F57500000000000000000110 /* HermesWatchWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -1885,6 +1976,7 @@
 				C0415A0000000000000004 /* ProviderLimitCardTests.swift */,
 				D14090000000000000000004 /* ProviderLimitsSnapshotTests.swift */,
 				D16430000000000000000005 /* BotWidgetTests.swift */,
+				F57500000000000000000302 /* WatchRelayTests.swift */,
 				C0415A0000000000000003 /* APIClientProviderQuotaTests.swift */,
 				2BE8F2B38F094C4C9EB18300 /* SkillsViewModelTests.swift */,
 				26AB000000000000000000F3 /* APIClientProvidersTests.swift */,
@@ -2597,6 +2689,57 @@
 			path = Insights;
 			sourceTree = "<group>";
 		};
+		F57500000000000000000020 /* Watch */ = {
+			isa = PBXGroup;
+			children = (
+				F57500000000000000000201 /* WatchRelayContract.swift */,
+				F57500000000000000000202 /* WatchHermesTurnRunner.swift */,
+				F57500000000000000000203 /* WatchRelayHandler.swift */,
+				F57500000000000000000204 /* WatchRelayManager.swift */,
+			);
+			path = Watch;
+			sourceTree = "<group>";
+		};
+		F57500000000000000000021 /* HermesWatch */ = {
+			isa = PBXGroup;
+			children = (
+				F57500000000000000000205 /* HermesWatchApp.swift */,
+				F57500000000000000000206 /* WatchHomeView.swift */,
+				F57500000000000000000207 /* WatchRecordView.swift */,
+				F57500000000000000000208 /* WatchChatDetailView.swift */,
+				F57500000000000000000209 /* WatchVoiceRecorder.swift */,
+				F5750000000000000000020A /* WatchSessionClient.swift */,
+				F57500000000000000000022 /* Resources */,
+			);
+			path = HermesWatch;
+			sourceTree = "<group>";
+		};
+		F57500000000000000000022 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F5750000000000000000020B /* Assets.xcassets */,
+				F5750000000000000000020C /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		F57500000000000000000121 /* HermesWatchWidget */ = {
+			isa = PBXGroup;
+			children = (
+				F5750000000000000000020D /* HermesWatchWidget.swift */,
+				F57500000000000000000122 /* Resources */,
+			);
+			path = HermesWatchWidget;
+			sourceTree = "<group>";
+		};
+		F57500000000000000000122 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F5750000000000000000020E /* Info.plist */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -2608,6 +2751,7 @@
 				1A2B3C4D5E6F700000000060 /* Resources */,
 				1A2B3C4D5E6F700000000020 /* Frameworks */,
 				B5A100000000000000000023 /* Embed App Extensions */,
+				F57500000000000000000023 /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
@@ -2615,6 +2759,7 @@
 				B5A100000000000000000031 /* PBXTargetDependency */,
 				A04500000000000000000031 /* PBXTargetDependency */,
 				559000000000000000000031 /* PBXTargetDependency */,
+				F57500000000000000000031 /* PBXTargetDependency */,
 			);
 			name = HermesMobile;
 			packageProductDependencies = (
@@ -2700,6 +2845,42 @@
 			productReference = 559000000000000000000014 /* HermesNotificationService.appex */;
 			productType = "com.apple.product-type.app-extension";
 		};
+		F57500000000000000000040 /* HermesWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F57500000000000000000041 /* Build configuration list for PBXNativeTarget "HermesWatch" */;
+			buildPhases = (
+				F57500000000000000000050 /* Sources */,
+				F57500000000000000000060 /* Resources */,
+				F57500000000000000000061 /* Frameworks */,
+				F57500000000000000000123 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F57500000000000000000131 /* PBXTargetDependency */,
+			);
+			name = HermesWatch;
+			productName = HermesWatch;
+			productReference = F57500000000000000000010 /* HermesWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F57500000000000000000140 /* HermesWatchWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F57500000000000000000141 /* Build configuration list for PBXNativeTarget "HermesWatchWidget" */;
+			buildPhases = (
+				F57500000000000000000150 /* Sources */,
+				F57500000000000000000160 /* Resources */,
+				F57500000000000000000161 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HermesWatchWidget;
+			productName = HermesWatchWidget;
+			productReference = F57500000000000000000110 /* HermesWatchWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -2725,6 +2906,12 @@
 					};
 					559000000000000000000040 = {
 						CreatedOnToolsVersion = 26.4.1;
+					};
+					F57500000000000000000040 = {
+						CreatedOnToolsVersion = 27.3;
+					};
+					F57500000000000000000140 = {
+						CreatedOnToolsVersion = 27.3;
 					};
 				};
 			};
@@ -2773,6 +2960,8 @@
 				B5A100000000000000000040 /* HermesShareExtension */,
 				A04500000000000000000040 /* HermesLiveActivityWidget */,
 				559000000000000000000040 /* HermesNotificationService */,
+				F57500000000000000000040 /* HermesWatch */,
+				F57500000000000000000140 /* HermesWatchWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -2815,6 +3004,23 @@
 			buildActionMask = 2147483647;
 			files = (
 				10CA110C0DE000000000B003 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F57500000000000000000060 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F5750000000000000000000C /* Assets.xcassets in Resources */,
+				F5750000000000000000000D /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F57500000000000000000160 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F57500000000000000000103 /* Localizable.xcstrings in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -2947,6 +3153,10 @@
 				D16430000000000000000011 /* BotWidgetSnapshot.swift in Sources */,
 				D16430000000000000000013 /* BotWidgetIntent.swift in Sources */,
 				D16430000000000000000015 /* BotWidgetPublisher.swift in Sources */,
+				F57500000000000000000001 /* WatchRelayContract.swift in Sources */,
+				F57500000000000000000002 /* WatchHermesTurnRunner.swift in Sources */,
+				F57500000000000000000003 /* WatchRelayHandler.swift in Sources */,
+				F57500000000000000000004 /* WatchRelayManager.swift in Sources */,
 				A04500000000000000000003 /* AgentLiveActivityManager.swift in Sources */,
 				1A2B3C4D5E6F7000000000A2 /* APIClient.swift in Sources */,
 				C04000000000000000000001 /* APIClient+Sessions.swift in Sources */,
@@ -3511,6 +3721,7 @@
 				C0415B0000000000000004 /* ProviderLimitCardTests.swift in Sources */,
 				D14090000000000000000015 /* ProviderLimitsSnapshotTests.swift in Sources */,
 				D16430000000000000000017 /* BotWidgetTests.swift in Sources */,
+				F57500000000000000000301 /* WatchRelayTests.swift in Sources */,
 				C0415B0000000000000003 /* APIClientProviderQuotaTests.swift in Sources */,
 				2BE8F2B38F094C4C9EB18301 /* SkillsViewModelTests.swift in Sources */,
 				26AB000000000000000000B3 /* APIClientProvidersTests.swift in Sources */,
@@ -3576,6 +3787,29 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F57500000000000000000050 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F57500000000000000000005 /* WatchRelayContract.swift in Sources */,
+				F57500000000000000000006 /* HermesWatchApp.swift in Sources */,
+				F57500000000000000000007 /* WatchHomeView.swift in Sources */,
+				F57500000000000000000008 /* WatchRecordView.swift in Sources */,
+				F57500000000000000000009 /* WatchChatDetailView.swift in Sources */,
+				F5750000000000000000000A /* WatchVoiceRecorder.swift in Sources */,
+				F5750000000000000000000B /* WatchSessionClient.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F57500000000000000000150 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F57500000000000000000101 /* WatchRelayContract.swift in Sources */,
+				F57500000000000000000102 /* HermesWatchWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -3598,6 +3832,16 @@
 			isa = PBXTargetDependency;
 			target = 559000000000000000000040 /* HermesNotificationService */;
 			targetProxy = 559000000000000000000030 /* PBXContainerItemProxy */;
+		};
+		F57500000000000000000031 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F57500000000000000000040 /* HermesWatch */;
+			targetProxy = F57500000000000000000030 /* PBXContainerItemProxy */;
+		};
+		F57500000000000000000131 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F57500000000000000000140 /* HermesWatchWidget */;
+			targetProxy = F57500000000000000000130 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -4009,6 +4253,110 @@
 			};
 			name = Release;
 		};
+		F57500000000000000000042 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HermesWatch/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.6;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_IDENTIFIER).watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		F57500000000000000000043 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HermesWatch/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.6;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_IDENTIFIER).watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
+		F57500000000000000000142 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HermesWatchWidget/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 2.6;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_IDENTIFIER).watchkitapp.widget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Debug;
+		};
+		F57500000000000000000143 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = HermesWatchWidget/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 2.6;
+				PRODUCT_BUNDLE_IDENTIFIER = "$(APP_BUNDLE_IDENTIFIER).watchkitapp.widget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "watchos watchsimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -4062,6 +4410,24 @@
 			buildConfigurations = (
 				A04500000000000000000042 /* Debug */,
 				A04500000000000000000043 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F57500000000000000000041 /* Build configuration list for PBXNativeTarget "HermesWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F57500000000000000000042 /* Debug */,
+				F57500000000000000000043 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F57500000000000000000141 /* Build configuration list for PBXNativeTarget "HermesWatchWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F57500000000000000000142 /* Debug */,
+				F57500000000000000000143 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

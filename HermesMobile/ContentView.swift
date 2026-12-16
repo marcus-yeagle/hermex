@@ -25,10 +25,14 @@ struct ContentView: View {
                 drainPendingIntentDeepLink()
             }
             .onChange(of: authManager.state) {
+                WatchRelayManager.shared.syncAuthState()
                 switchServer(pendingLinks.reroute(state: authManager.state, servers: authManager.servers,
                                                   isBotModeEnabled: isBotModeEnabled))
                 shares.endReview()
                 switchServer(shares.shortcutRoute(state: authManager.state, servers: authManager.servers))
+            }
+            .onChange(of: authManager.servers) {
+                WatchRelayManager.shared.syncAuthState()
             }
             .onChange(of: shares.pending?.reservationID) {
                 switchServer(shares.shortcutRoute(state: authManager.state, servers: authManager.servers))

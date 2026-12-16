@@ -93,18 +93,21 @@ struct HermexCommands: Commands {
 @main
 struct HermesMobileApp: App {
     @UIApplicationDelegateAdaptor(PushAppDelegate.self) private var pushDelegate
-    @State private var authManager = AuthManager()
+    @State private var authManager: AuthManager
     @AppStorage(AppTheme.storageKey) private var appThemeRawValue = AppTheme.system.rawValue
     private let cacheContainer: ModelContainer
 
     init() {
         LaunchSignpost.begin()
+        let auth = AuthManager()
+        _authManager = State(initialValue: auth)
         cacheContainer = CacheContainer.open()
         _ = RatingPromptState.shared
         ChatTranscriptDisplaySettings.migrateThinkingAndToolCards()
         CodeDisplaySettings.migrateWrapSetting()
         AppBarFont.applyAtLaunch()
         NetworkPathMonitor.shared.start()
+        WatchRelayManager.shared.start(authManager: auth)
     }
 
     var body: some Scene {

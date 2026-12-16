@@ -489,6 +489,7 @@ import UIKit
                 ProfileEntityProvider.refreshAppShortcuts(changed: true)
             }
             if let connection { widgets.publish(profiles, server: server, connectionID: connection.id) }
+            WatchRelayManager.shared.publishBots(profiles, server: server)
             var changed = false
             for profile in profiles {
                 guard let lastActive = profile.lastActive?.timeIntervalSince1970,

@@ -2009,6 +2009,7 @@ final class SessionListViewModel {
         if !hasReadHermes { hasReadHermes = true }
         errorMessage = nil; sessionLoadError = nil
         cacheHermesRows(pages)
+        WatchRelayManager.shared.publishRecentChats(rows, defaultProfile: hermesProfile, server: server)
         if let hermes, let hermesProfile { HermesProfilePreference.saveLastListed(hermesProfile, for: server, in: hermes.preferences) }
     }
 
