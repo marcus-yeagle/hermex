@@ -35,6 +35,8 @@
 	<false/>
 	<key>HermesAPSEnvironment</key>
 	<string>$(APS_ENVIRONMENT)</string>
+	<key>HermesPushRelayURL</key>
+	<string>$(HERMES_PUSH_RELAY_URL)</string>
 	<key>HermesAppGroupIdentifier</key>
 	<string>$(APP_GROUP_IDENTIFIER)</string>
 	<key>HermesKeychainAccessGroup</key>

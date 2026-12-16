@@ -5,7 +5,14 @@ enum HermexPushPlugin {
     static let name = "hermex-push"
     static let installIdentifier = "https://github.com/uzairansaruzi/hermex-push.git/plugin"
     static let defaultRelayURL = URL(string: "https://hermex-relay.hermex-relay.workers.dev")!
+    static let relayURLInfoKey = "HermesPushRelayURL"
     static let releaseManifestURL = URL(string: "https://raw.githubusercontent.com/uzairansaruzi/hermex-push/main/plugin/plugin.yaml")!
+
+    static func provisioningRelayURL(bundle: Bundle = .main) -> URL {
+        guard let raw = bundle.object(forInfoDictionaryKey: relayURLInfoKey) as? String,
+              let url = relayURL(raw) else { return defaultRelayURL }
+        return url
+    }
     static let minimumVersion = HermexPluginVersion("0.8.2")!
     static let restartVersion = HermexPluginVersion("0.4.0")!
     @MainActor static let latestRelease = HermexLatestRelease(url: releaseManifestURL, parse: releasedVersion(manifest:))

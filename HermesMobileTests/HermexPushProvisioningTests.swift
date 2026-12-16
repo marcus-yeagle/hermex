@@ -32,7 +32,7 @@ import XCTest
         ])
         let env = PushHTTPFixture.body(of: "PUT https://a.example.com/api/env")
         XCTAssertEqual(env["key"].text, "HERMEX_PUSH_RELAY_URL")
-        XCTAssertEqual(env["value"].text, HermexPushPlugin.defaultRelayURL.absoluteString)
+        XCTAssertEqual(env["value"].text, HermexPushPlugin.provisioningRelayURL().absoluteString)
         let install = PushHTTPFixture.body(of: "POST https://a.example.com/api/dashboard/agent-plugins/install")
         XCTAssertEqual(install["identifier"].text, "https://github.com/uzairansaruzi/hermex-push.git/plugin")
         XCTAssertEqual(install["force"].flag, true, "A second run must reinstall rather than refuse")

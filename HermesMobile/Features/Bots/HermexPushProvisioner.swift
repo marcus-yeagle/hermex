@@ -257,7 +257,7 @@ import UserNotifications
                 paired = configured
             case .relayUnset:
                 try await client.setEnvironmentValue(HermexPushPlugin.relayURLEnvironmentKey,
-                                                     HermexPushPlugin.defaultRelayURL.absoluteString)
+                                                     HermexPushPlugin.provisioningRelayURL().absoluteString)
                 completed.formUnion([.relayURL, .install, .restart])
                 step = .pair
                 phase = .enabling(step)
@@ -266,7 +266,7 @@ import UserNotifications
                 return fail(Step.pair.title, HermexPushFailure.pairingUnavailable)
             case .notInstalled:
                 try await client.setEnvironmentValue(HermexPushPlugin.relayURLEnvironmentKey,
-                                                     HermexPushPlugin.defaultRelayURL.absoluteString)
+                                                     HermexPushPlugin.provisioningRelayURL().absoluteString)
                 step = advance(from: step, to: .install)
                 try await client.installPlugin(identifier: HermexPushPlugin.installIdentifier)
                 try await client.setPlugin(HermexPushPlugin.name, enabled: true)
